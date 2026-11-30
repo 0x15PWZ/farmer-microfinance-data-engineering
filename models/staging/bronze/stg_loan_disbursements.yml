@@ -1,0 +1,40 @@
+
+version: 2
+
+models:
+  - name: stg_loan_disbursements
+    description: >
+      Cleaned and standardized loan disbursement records
+      transformed from the Bronze loan_disbursements table.
+
+    columns:
+
+      - name: disbursement_id
+        description: Unique identifier for each disbursement.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: loan_id
+        description: Loan identifier associated with the disbursement.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('bronze', 'loans')
+                field: loan_id
+
+      - name: disbursement_date
+        description: Date when the loan amount was disbursed.
+        data_tests:
+          - not_null
+
+      - name: disbursed_amount
+        description: Actual amount disbursed to the borrower.
+        data_tests:
+          - not_null
+
+      - name: disbursement_method
+        description: Method used to disburse the loan amount.
+        data_tests:
+          - not_null

@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_branches
+    description: "Cleaned and standardized branch records"
+
+    columns:
+      - name: branch_id
+        description: "Unique identifier for each branch"
+        data_tests:
+          - not_null
+          - unique
+
+      - name: branch_name
+        description: "Name of the branch"
+        data_tests:
+          - not_null

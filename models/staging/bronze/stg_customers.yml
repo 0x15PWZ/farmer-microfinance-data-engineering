@@ -1,0 +1,41 @@
+
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Cleaned customer records from Bronze layer"
+
+    columns:
+      - name: customer_id
+        description: "Unique customer identifier"
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_name
+        data_tests:
+          - not_null
+
+      - name: branch_id
+        description: "Branch assigned to the customer"
+        data_tests:
+          - relationships:
+              arguments:
+                to: source('bronze', 'branches')
+                field: branch_id
+
+      - name: gender
+        data_tests:
+          - not_null
+
+      - name: customer_status
+        data_tests:
+          - not_null
+
+      - name: date_of_birth
+        data_tests:
+          - not_null
+
+      - name: registration_date
+        data_tests:
+          - not_null

@@ -1,0 +1,36 @@
+
+version: 2
+
+models:
+  - name: stg_loan_products
+    description: >
+      Cleaned and standardized loan product data
+      transformed from the Bronze loan_products table.
+
+    columns:
+
+      - name: product_id
+        description: Unique identifier for each loan product.
+        data_tests:   
+          - not_null
+          - unique
+
+      - name: product_name
+        description: Name of the loan product.
+        data_tests:
+          - not_null
+
+      - name: product_category
+        description: Category of the loan product.
+        data_tests:
+          - not_null
+
+      - name: annual_interest_rate
+        description: Annual interest rate converted to DECIMAL(10,4).
+        data_tests:
+          - not_null
+
+      - name: default_term_months
+        description: Default loan repayment term in months.
+        data_tests:
+          - not_null

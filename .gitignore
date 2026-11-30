@@ -1,0 +1,25 @@
+
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# dbt generated files
+target/
+dbt_packages/
+logs/
+
+# Secrets and local profiles
+.env
+.env.*
+!.env.example
+profiles.yml
+
+# IDE
+.vscode/
+.idea/
+
+# Operating System
+.DS_Store
+Thumbs.db

@@ -1,0 +1,42 @@
+
+version: 2
+
+models:
+  - name: stg_loan_payments
+    description: "Cleaned and standardized loan payment records"
+
+    columns:
+      - name: payment_id
+        description: "Unique identifier for each payment transaction"
+        data_tests:
+          - not_null
+          - unique
+
+      - name: loan_id
+        description: "Loan associated with the payment"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('bronze', 'loans')
+                field: loan_id
+
+      - name: payment_date
+        data_tests:
+          - not_null
+
+      - name: payment_amount
+        data_tests:
+          - not_null
+
+      - name: principal_amount
+        data_tests:
+          - not_null
+
+      - name: interest_amount
+        data_tests:
+          - not_null
+
+      - name: payment_method
+        data_tests:
+          - not_null

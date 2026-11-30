@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: stg_loans
+
+    description: >
+      Cleaned and standardized loan application records
+      from the Bronze layer.
+
+    columns:
+
+      - name: loan_id
+        description: "Unique loan identifier"
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        description: "Customer reference"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('bronze', 'customers')
+                field: customer_id
+
+      - name: product_id
+        description: "Loan product reference"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('bronze', 'loan_products')
+                field: product_id
+
+      - name: branch_id
+        description: "Branch reference"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('bronze', 'branches')
+                field: branch_id
+
+      - name: application_date
+        description: "Loan application date"
+        data_tests:
+          - not_null
+
+      - name: requested_amount
+        description: "Amount requested by customer"
+        data_tests:
+          - not_null
+
+      - name: loan_status
+        description: "Current loan application status"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - DISBURSED
+                  - PENDING
+                  - REJECTED
+                  - APPROVED
+                  - CANCELLED

@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: "Raw data ingested from Farmer Microfinance CSV files"
+
+    catalog: farmer_microfinance
+    schema: bronze
+
+    tables:
+      - name: customers
+        description: "Raw customer information"
+
+      - name: branches
+        description: "Raw branch information"
+
+      - name: loan_products
+        description: "Raw loan product information"
+
+      - name: loans
+        description: "Raw loan application and loan information"
+
+      - name: loan_disbursements
+        description: "Raw loan disbursement transactions"
+
+      - name: loan_payments
+        description: "Raw loan payment transactions"
