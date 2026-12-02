@@ -1,5 +1,7 @@
 
-{{ config(materialized='table') }}
+{{ config(
+    materialized='table'
+) }}
 
 WITH source AS (
 
@@ -11,36 +13,69 @@ WITH source AS (
 cleaned AS (
 
     SELECT
-        -- 1. Product identifiers
+
+        -- Product identifier
         NULLIF(TRIM(product_id), '') AS product_id,
 
-        -- 2. Product information
+        -- Product name
         NULLIF(TRIM(product_name), '') AS product_name,
 
-        UPPER(
-            NULLIF(TRIM(product_category), '')
-        ) AS product_category,
+        -- Product category standardization
+        UPPER(NULLIF(TRIM(product_category), '')) AS product_category,
 
-        -- 3. Convert STRING to DECIMAL
+        -- Annual interest rate
         TRY_CAST(
-            NULLIF(TRIM(annual_interest_rate), '')
-            AS DECIMAL(10,4)
+            NULLIF(TRIM(annual_interest_rate), '') AS DECIMAL(8, 4)
         ) AS annual_interest_rate,
 
-        -- 4. Convert STRING to INTEGER
+        -- Default loan term
         TRY_CAST(
-            NULLIF(TRIM(default_term_months), '')
-            AS INT
+            NULLIF(TRIM(default_term_months), '') AS INT
         ) AS default_term_months,
 
-        -- 5. Preserve ingestion metadata
+        -- Ingestion metadata
         source_file,
+        file_fingerprint,
         ingestion_timestamp,
-        batch_id
+        batch_id,
+        run_id
 
     FROM source
 
+),
+
+ranked AS (
+
+    SELECT
+
+        *,
+
+        ROW_NUMBER() OVER (
+            PARTITION BY product_id
+            ORDER BY
+                ingestion_timestamp DESC,
+                run_id DESC,
+                file_fingerprint DESC
+        ) AS row_num
+
+    FROM cleaned
+    WHERE product_id IS NOT NULL
+
 )
 
-SELECT *
-FROM cleaned
+SELECT
+
+    product_id,
+    product_name,
+    product_category,
+    annual_interest_rate,
+    default_term_months,
+
+    source_file,
+    file_fingerprint,
+    ingestion_timestamp,
+    batch_id,
+    run_id
+
+FROM ranked
+WHERE row_num = 1

@@ -46,12 +46,55 @@ cleaned AS (
 
         -- Ingestion metadata
         source_file,
+        file_fingerprint,
         ingestion_timestamp,
-        batch_id
+        batch_id,
+        run_id
 
     FROM source
 
+),
+
+ranked AS (
+
+    SELECT
+
+        *,
+
+        ROW_NUMBER() OVER (
+
+            PARTITION BY customer_id
+
+            ORDER BY
+                ingestion_timestamp DESC,
+                run_id DESC,
+                file_fingerprint DESC
+
+        ) AS row_num
+
+    FROM cleaned
+
+    WHERE customer_id IS NOT NULL
+
 )
 
-SELECT *
-FROM cleaned
+SELECT
+
+    customer_id,
+    customer_name,
+    date_of_birth,
+    gender,
+    phone_number,
+    branch_id,
+    registration_date,
+    customer_status,
+
+    source_file,
+    file_fingerprint,
+    ingestion_timestamp,
+    batch_id,
+    run_id
+
+FROM ranked
+
+WHERE row_num = 1

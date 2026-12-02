@@ -1,5 +1,7 @@
 
-{{ config(materialized='table') }}
+{{ config(
+    materialized='table'
+) }}
 
 WITH source AS (
 
@@ -11,37 +13,70 @@ WITH source AS (
 cleaned AS (
 
     SELECT
-        -- 1. Disbursement identifier
+
+        -- Disbursement identifier
         NULLIF(TRIM(disbursement_id), '') AS disbursement_id,
 
-        -- 2. Loan reference
+        -- Loan identifier
         NULLIF(TRIM(loan_id), '') AS loan_id,
 
-        -- 3. Convert STRING to DATE
+        -- Disbursement date
         TRY_TO_DATE(
             NULLIF(TRIM(disbursement_date), ''),
             'yyyy-MM-dd'
         ) AS disbursement_date,
 
-        -- 4. Convert STRING to DECIMAL
+        -- Disbursed amount
         TRY_CAST(
-            NULLIF(TRIM(disbursed_amount), '')
-            AS DECIMAL(18,2)
+            NULLIF(TRIM(disbursed_amount), '') AS DECIMAL(18, 2)
         ) AS disbursed_amount,
 
-        -- 5. Standardize disbursement method
-        UPPER(
-            NULLIF(TRIM(disbursement_method), '')
-        ) AS disbursement_method,
+        -- Disbursement method standardization
+        UPPER(NULLIF(TRIM(disbursement_method), '')) AS disbursement_method,
 
-        -- 6. Preserve ingestion metadata
+        -- Ingestion metadata
         source_file,
+        file_fingerprint,
         ingestion_timestamp,
-        batch_id
+        batch_id,
+        run_id
 
     FROM source
 
+),
+
+ranked AS (
+
+    SELECT
+
+        *,
+
+        ROW_NUMBER() OVER (
+            PARTITION BY disbursement_id
+            ORDER BY
+                ingestion_timestamp DESC,
+                run_id DESC,
+                file_fingerprint DESC
+        ) AS row_num
+
+    FROM cleaned
+    WHERE disbursement_id IS NOT NULL
+
 )
 
-SELECT *
-FROM cleaned
+SELECT
+
+    disbursement_id,
+    loan_id,
+    disbursement_date,
+    disbursed_amount,
+    disbursement_method,
+
+    source_file,
+    file_fingerprint,
+    ingestion_timestamp,
+    batch_id,
+    run_id
+
+FROM ranked
+WHERE row_num = 1
