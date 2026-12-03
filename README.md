@@ -1,6 +1,6 @@
-Welcome to your new dbt project!
+Welcome to My Data Engineering Project
 
-### Using the starter project
+### 
 
 Try running the following commands:
 - dbt run
