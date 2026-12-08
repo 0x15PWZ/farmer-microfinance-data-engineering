@@ -10,4 +10,5 @@ Things use in this project:
 - Tools (PySpark, DBT)
 - Analytic Platform (PowerBI)
 - Orchestration tool (GitHub)
-  
+- Database (DataBricks Delta Lake)
+- Automation (DataBricks Lakeflow Job)
