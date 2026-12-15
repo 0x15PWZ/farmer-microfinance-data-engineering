@@ -3,7 +3,7 @@ Welcome to My Data Engineering Project
 ### 
 This project is built with all real life data engineering concept in Microfinance field.
 
-Things use in this project:
+Technology use in this project:
 - Programming language (Python)
 - Query language (SQL)
 - Platform (DataBricks)
