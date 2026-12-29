@@ -273,42 +273,7 @@ The current synthetic dataset contains the following validated results:
 
 These figures describe the current sample dataset, not real-world institutional performance.
 
-## 8. Repository Structure
-
-```text
-farmer-microfinance-data-engineering/
-│
-├── notebooks/
-│   └── bronze_ingestion/
-│
-├── farmer_microfinance_dbt/
-│   ├── models/
-│   │   ├── staging/
-│   │   ├── intermediate/
-│   │   └── marts/
-│   │       ├── dimensions/
-│   │       └── facts/
-│   │
-│   ├── tests/
-│   ├── macros/
-│   ├── dbt_project.yml
-│   └── packages.yml
-│
-├── docs/
-│   ├── architecture.md
-│   ├── data_dictionary.md
-│   ├── data_quality.md
-│   ├── powerbi_dashboard.md
-│   └── screenshots/
-│
-├── powerbi/
-│   └── Farmer_Microfinance_Analytics_Dashboard.pbix
-│
-├── .gitignore
-└── README.md
-```
-
-## 9. Key Engineering Decisions
+## 8. Key Engineering Decisions
 
 - Used SHA-256 file fingerprints to identify unchanged source files.
 - Used an ingestion audit table to track execution status and row counts.
@@ -318,7 +283,7 @@ farmer-microfinance-data-engineering/
 - Used automated orchestration to execute the pipeline in dependency order.
 - Used dbt tests and reconciliation queries to validate data quality.
 
-## 10. Current Limitations & Future Improvements
+## 9. Current Limitations & Future Improvements
 
 Current limitations:
 
@@ -338,7 +303,7 @@ Potential future improvements:
 - Add CI/CD validation through GitHub Actions.
 - Expand the dataset to support more realistic portfolio analysis.
 
-## 11. How to Explore the Project
+## 10. How to Explore the Project
 
 1. Review the architecture and pipeline implementation.
 2. Explore PySpark Bronze ingestion and audit logging.
@@ -347,7 +312,7 @@ Potential future improvements:
 5. Review the Lakeflow Job task dependencies.
 6. Open the Power BI report to explore the four dashboard pages.
 
-## 12. Project Repository
+## 11. Project Repository
 
 GitHub: [Farmer Microfinance Data Engineering](https://github.com/0x15PWZ/farmer-microfinance-data-engineering)
 
