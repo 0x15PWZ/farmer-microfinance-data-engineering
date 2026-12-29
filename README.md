@@ -308,8 +308,6 @@ farmer-microfinance-data-engineering/
 └── README.md
 ```
 
-*Adjust folder names to match the actual GitHub repository before publishing.*
-
 ## 9. Key Engineering Decisions
 
 - Used SHA-256 file fingerprints to identify unchanged source files.
